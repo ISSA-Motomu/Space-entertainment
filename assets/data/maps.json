@@ -13,6 +13,21 @@
     ],
     "bgm": "hiwada.mp3"
   },
+  "kyushu": {
+    "image": "kyushu.png",
+    "walls_file": "assets/data/walls_kyushu.json",
+    "exits": [
+      {
+        "x": 50,
+        "y": 30,
+        "target_map": "world",
+        "dest_x": 10,
+        "dest_y": 15
+      }
+    ],
+    "events": [],
+    "bgm": "hiwada.mp3"
+  },
   "village": {
     "image": "title.jpg",
     "walls": [],

@@ -81,8 +81,18 @@ class App:
         self.sfx_inv_close = _load_sound("chestclose.mp3")
 
     def start_game(self):
-        self.field.load_map("world")  # 初期マップ
+        """
+        ゲーム開始処理
+           最初にloadするmapを指定する
+           初期座標もここで決定
+        """
+        self.field.load_map("kyushu")
         self.field.load_player()
+        
+        # プレイヤーの初期座標を設定 (kyushuマップ用)
+        self.x = 175
+        self.y = 83
+        
         self.scene_state = SCENE_GAME
 
     def run(self):
@@ -162,7 +172,7 @@ class App:
             # UI（所持アイテム）
             items_text = "ITEMS: " + ", ".join(self.items) if self.items else "ITEMS: -"
             surf = self.font.render(items_text, True, (255, 255, 255))
-            
+
             self.screen.blit(surf, (8, 40))
 
             self.talk.draw(self.screen, self.font)

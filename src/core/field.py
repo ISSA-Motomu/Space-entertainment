@@ -35,7 +35,7 @@ class Field:
         self.current_map_id = None
         self.current_walls = set()
         self.current_exits = {}
-        self.load_map("world")
+        self.load_map("kyushu")  # 初期マップID指定
         self.load_player()
         self.dir = "front"
 
@@ -192,6 +192,11 @@ class Field:
                 self._transition_stage = None
 
     def load_map(self, map_id):
+        """
+        mapデータの読み込みを行う (issa)
+        maps.jsonに座標をべた書きするのは重すぎた
+            jsonで各マップの当たり判定を外部ファイルから読み込む
+        """
         if map_id not in self.map_data:
             print(f"Map ID not found: {map_id}")
             return
@@ -208,7 +213,21 @@ class Field:
             self.map_image = None
             self.map_w = 0
             self.map_h = 0
-        self.current_walls = set(tuple(w) for w in data.get("walls", []))
+
+        # --- 壁データの読み込み処理を修正 ---
+        if "walls_file" in data:
+            # 外部ファイル指定がある場合
+            try:
+                walls_path = resource_path(data["walls_file"])
+                self.current_walls = set(tuple(w) for w in load_json(walls_path))
+            except Exception as e:
+                print(f"Error loading walls file: {e}")
+                self.current_walls = set()
+        else:
+            # 従来通り直接記述の場合
+            self.current_walls = set(tuple(w) for w in data.get("walls", []))
+        # ------------------------------------
+
         self.current_exits = {(e["x"], e["y"]): e for e in data.get("exits", [])}
         bgm_file = data.get("bgm", "")
         if bgm_file:
